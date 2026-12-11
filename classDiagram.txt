@@ -1,0 +1,262 @@
+classDiagram
+    %% ===== Clases de apoyo =====
+    class Persona {
+        string nombre
+        string apellido
+        long numeroDocumento
+        string direccion
+        long telefono
+        string correo
+    }
+
+    class TipoDocumento {
+        string nombre
+    }
+
+    class Sexo {
+        string nombre
+    }
+
+    class NivelEducativo {
+        string nombre
+    }
+
+    class TipoContrato {
+        string nombre
+    }
+
+    class EstadoPedido {
+        string nombre
+    }
+
+    class EstadoProduccion {
+        string nombre
+    }
+
+    class DetalleOrdenCompra {
+        double cantidad
+        double precioUnitario
+    }
+
+    %% ===== Clientes =====
+    class CategoriaCliente {
+        string nombre
+    }
+
+    class Cliente {
+    }
+
+    class DireccionEnvio {
+        string direccion
+        string ciudad
+        string departamento
+        long contacto
+    }
+
+    %% ===== Talento humano =====
+    class AreaEmpresa {
+        string nombre
+    }
+
+    class Cargo {
+        string nombre
+    }
+
+    class Turno {
+        string nombre
+    }
+
+    class Trabajador {
+    }
+
+    class Contrato {
+        date fechaInicio
+        date fechaFin
+        double salarioPactado
+    }
+
+    class Nomina {
+        string liquidacionPeriodica
+        double deduccion
+    }
+
+    %% ===== Producto =====
+    class ModeloZapato {
+        string referencia
+        string nombre
+    }
+
+    class VarianteZapato {
+        string talla
+        string color
+        double precioUnitario
+        int stock
+    }
+
+    class MateriaPrima {
+        string nombre
+        string unidadMedida
+        int stock
+    }
+
+    class FichaTecnica {
+        double cantidadRequerida
+    }
+
+    %% ===== Compras e inventario =====
+    class Proveedor {
+        long nit
+        string razonSocial
+        long telefono
+        string correo
+        string direccion
+    }
+
+    class Bodega {
+        long codigo
+        string nombre
+        string ubicacion
+    }
+
+    class LoteMateriaPrima {
+        long codigoLote
+        date fechaIngreso
+        double cantidad
+    }
+
+    class OrdenCompra {
+        string solicitud
+    }
+
+    class RecepcionCompra {
+        date fechaRecepcion
+    }
+
+    class DetalleRecepcion {
+        double cantidadRecibida
+    }
+
+    %% ===== Ventas =====
+    class Pedido {
+        date fecha
+        double valorEstimado
+    }
+
+    class DetallePedido {
+        int cantidad
+        double precioUnitario
+    }
+
+    class Factura {
+        string numeroFactura
+        date fechaEmision
+        double subtotal
+        double impuestos
+        double total
+    }
+
+    class MetodoPago {
+        string nombre
+    }
+
+    class Pago {
+        date fecha
+        double monto
+        string referencia
+    }
+
+    class Devolucion {
+        date fecha
+        string motivo
+        int cantidadDevuelta
+        string estado
+    }
+
+    class NotaCredito {
+        double saldoAFavor
+    }
+
+    %% ===== Logistica =====
+    class Vehiculo {
+        string tipo
+    }
+
+    class Envio {
+        long numeroGuia
+        date fechaEnvio
+        date fechaEntrega
+        string estado
+    }
+
+    %% ===== Produccion =====
+    class OrdenProduccion {
+        date fechaInicio
+        date fechaEstimadaEntrega
+        int cantidadFabricar
+    }
+
+    class EtapaProduccion {
+        string nombre
+    }
+
+    %% ===== Herencia =====
+    Persona <|-- Cliente
+    Persona <|-- Trabajador
+
+    %% ===== Relaciones =====
+    TipoDocumento "1" -- "*" Persona
+    Sexo "1" -- "*" Trabajador
+    NivelEducativo "1" -- "*" Trabajador
+
+    CategoriaCliente "1" -- "*" Cliente
+    Cliente "1" -- "*" DireccionEnvio
+    Cliente "1" -- "*" Pedido
+    DireccionEnvio "1" -- "*" Pedido
+
+    AreaEmpresa "1" -- "*" Trabajador
+    Cargo "1" -- "*" Trabajador
+    Turno "1" -- "*" Trabajador
+    Trabajador "1" -- "*" Contrato
+    TipoContrato "1" -- "*" Contrato
+    Trabajador "1" -- "*" Nomina
+    Contrato "1" -- "*" Nomina
+
+    ModeloZapato "1" -- "*" VarianteZapato
+    VarianteZapato "1" -- "*" FichaTecnica
+    MateriaPrima "1" -- "*" FichaTecnica
+
+    Proveedor "1" -- "*" OrdenCompra
+    Trabajador "1" -- "*" OrdenCompra
+    OrdenCompra "1" -- "*" DetalleOrdenCompra
+    MateriaPrima "1" -- "*" DetalleOrdenCompra
+    OrdenCompra "1" -- "*" RecepcionCompra
+    Bodega "1" -- "*" RecepcionCompra
+    Trabajador "1" -- "*" RecepcionCompra
+    RecepcionCompra "1" -- "*" DetalleRecepcion
+    MateriaPrima "1" -- "*" DetalleRecepcion
+    LoteMateriaPrima "1" -- "*" DetalleRecepcion
+    MateriaPrima "1" -- "*" LoteMateriaPrima
+    Bodega "1" -- "*" LoteMateriaPrima
+    Proveedor "1" -- "*" LoteMateriaPrima
+
+    Trabajador "1" -- "*" Pedido
+    EstadoPedido "1" -- "*" Pedido
+    Pedido "1" -- "*" DetallePedido
+    VarianteZapato "1" -- "*" DetallePedido
+    Pedido "1" -- "*" Factura
+    Factura "1" -- "*" Pago
+    MetodoPago "1" -- "*" Pago
+    Factura "1" -- "*" Devolucion
+    VarianteZapato "1" -- "*" Devolucion
+    Devolucion "1" -- "*" NotaCredito
+    Factura "1" -- "*" NotaCredito
+
+    Pedido "1" -- "*" Envio
+    DireccionEnvio "1" -- "*" Envio
+    Vehiculo "1" -- "*" Envio
+
+    Pedido "1" -- "*" OrdenProduccion
+    VarianteZapato "1" -- "*" OrdenProduccion
+    Trabajador "1" -- "*" OrdenProduccion
+    EstadoProduccion "1" -- "*" OrdenProduccion
+    OrdenProduccion "*" -- "*" EtapaProduccion
